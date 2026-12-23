@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fdf6ec;
+  --color-cream-dark: #f4eadb;
+  --color-cream-soft: #fffbf4;
+  --color-surface: #ffffff;
+  --color-border-warm: #ebdccc;
+  --color-maroon: #7a1032;
+  --color-maroon-hover: #620a26;
+  --color-maroon-deep: #4e071e;
+  --color-maroon-soft: #f9e6ec;
+  --color-maroon-light: #a62b51;
+  --color-gold: #f7c62e;
+  --color-gold-bright: #ffd342;
+  --color-gold-soft: #fff5d1;
+  --color-gold-ink: #6e4e00;
+  --color-sky: #1e6fd6;
+  --color-sky-soft: #e6f2ff;
+  --color-sky-border: #b7d7ff;
+  --color-emerald: #189656;
+  --color-emerald-soft: #e4f7ed;
+  --color-amber: #d97706;
+  --color-amber-soft: #fef2d6;
+  --color-purple: #6439b5;
+  --color-purple-soft: #efe8fc;
+  --color-rose-danger: #c82838;
+  --color-rose-soft: #fdecef;
+  --color-ink: #26141a;
+  --color-ink-secondary: #58444b;
+  --color-ink-muted: #7f6b72;
+
+  --font-display: "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --shadow-card: 0 4px 18px rgba(88, 22, 44, 0.06);
+  --shadow-card-hover: 0 10px 28px rgba(88, 22, 44, 0.11);
+  --shadow-pill: 0 3px 12px rgba(88, 22, 44, 0.08);
+  --shadow-maroon: 0 8px 20px rgba(122, 16, 50, 0.25);
+  --shadow-gold: 0 6px 16px rgba(247, 198, 46, 0.32);
+}
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Smooth subtle scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.warm-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.warm-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.warm-scroll::-webkit-scrollbar-thumb {
+  background: rgba(122, 16, 50, 0.18);
+  border-radius: 9999px;
+}
+
+/* Subtle decorative animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.95) translateY(6px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes shimmerPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Card surface helper */
+.neon-card {
+  background: #fffdfa;
+  border: 1px solid #ece0d1;
+  border-radius: 20px;
+  box-shadow: 0 4px 18px rgba(88, 22, 44, 0.055);
+}
+
+.neon-card-interactive {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.neon-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(88, 22, 44, 0.1);
+}
+
+/* Safe area bottom padding for mobile nav */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Print mode for Report Card summary */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .neon-card {
+    box-shadow: none !important;
+    border-color: #d9cdc0 !important;
+    break-inside: avoid;
+  }
+}
