@@ -20,7 +20,7 @@ import {
 import ClassDropdown from '../components/ClassDropdown';
 import NeonLogo from '../components/NeonLogo';
 import Modal, { ConfirmDialog } from '../components/Modal';
-import { getCoursesForClass } from '../data/mockData';
+import { getCoursesForClass, CLASS_META } from '../data/mockData';
 
 const CATEGORIES = ['Academics', 'Olympiad', 'Mental & Vedic'];
 
@@ -432,9 +432,9 @@ export default function MyCourseScreen({
   // --- MAIN MY COURSE LIST VIEW ---
   return (
     <div className="space-y-5">
-      {/* Header Row with Select Class Dropdown */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+      {/* Header Row with Class Indicator */}
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink">My Course</h1>
           <p className="text-xs sm:text-sm text-ink-muted mt-0.5">
             Structured Maths courses, comics, videos, and Olympiad prep for Classes 1–10.
@@ -444,8 +444,59 @@ export default function MyCourseScreen({
           selectedClass={student.exploringClass}
           enrolledClass={student.enrolledClass}
           onChange={onChangeExploringClass}
+          align="right"
         />
       </div>
+
+      {/* Zero-Clipping Responsive Class Selection Grid (all 10 classes visible at once) */}
+      <section
+        aria-label="Select Class"
+        className="neon-card p-3.5 sm:p-4 bg-surface"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-maroon">
+            Select Class
+          </p>
+          <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+            <span className="inline-flex items-center gap-1 text-sky">
+              <span className="w-2.5 h-2.5 rounded-full bg-sky-soft border border-sky" />
+              Enrolled: {student.enrolledClass}
+            </span>
+            <span className="inline-flex items-center gap-1 text-maroon">
+              <span className="w-2.5 h-2.5 rounded-full bg-maroon ring-1 ring-gold" />
+              Viewing: {student.exploringClass}
+            </span>
+          </div>
+        </div>
+        <div className="grid grid-cols-5 sm:grid-cols-5 md:grid-cols-10 gap-1.5 sm:gap-2">
+          {CLASS_META.map((cls) => {
+            const active = cls.id === student.exploringClass;
+            const isEnrolled = cls.id === student.enrolledClass;
+            return (
+              <button
+                key={cls.id}
+                type="button"
+                onClick={() => onChangeExploringClass(cls.id)}
+                aria-pressed={active}
+                className={`min-h-[46px] rounded-xl px-1 py-1.5 flex flex-col items-center justify-center transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-maroon text-white ring-2 ring-gold shadow-sm'
+                    : isEnrolled
+                      ? 'bg-sky-soft border border-sky text-sky hover:bg-[#dcebff]'
+                      : 'bg-cream-soft border border-border-warm text-ink-secondary hover:border-maroon/40 hover:text-maroon'
+                }`}
+              >
+                <span className={`text-[9.5px] font-bold leading-none ${active ? 'text-white/80' : 'text-ink-muted'}`}>
+                  Class
+                </span>
+                <span className="font-display text-base font-bold leading-tight tabular-nums mt-0.5">
+                  {cls.id}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Exploring vs Enrolled Banner */}
       {isExploring && (
@@ -467,27 +518,25 @@ export default function MyCourseScreen({
         </div>
       )}
 
-      {/* Unclipped Category Tabs (Fixes clipping from original app!) */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar touch-pan-xy pb-1">
-        <div className="inline-flex sm:grid sm:grid-cols-3 gap-2 min-w-max sm:min-w-0 sm:w-full sm:max-w-xl p-1.5 rounded-2xl bg-surface border border-border-warm shadow-xs">
-          {CATEGORIES.map((cat) => {
-            const active = activeCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors duration-150 cursor-pointer ${
-                  active
-                    ? 'bg-maroon text-white shadow-sm'
-                    : 'text-ink-secondary hover:bg-cream hover:text-maroon'
-                }`}
-              >
-                {cat}
-              </button>
-            );
-          })}
-        </div>
+      {/* Unclipped Category Tabs (all 3 fit cleanly side-by-side from 320px upward) */}
+      <div className="grid grid-cols-3 gap-1.5 sm:gap-2 w-full sm:max-w-xl p-1.5 rounded-2xl bg-surface border border-border-warm shadow-xs">
+        {CATEGORIES.map((cat) => {
+          const active = activeCategory === cat;
+          return (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setActiveCategory(cat)}
+              className={`min-h-[44px] px-1.5 min-[380px]:px-3 sm:px-4 py-2 rounded-xl text-[11px] min-[380px]:text-xs sm:text-sm font-bold leading-tight text-center transition-colors duration-150 cursor-pointer ${
+                active
+                  ? 'bg-maroon text-white shadow-sm'
+                  : 'text-ink-secondary hover:bg-cream hover:text-maroon'
+              }`}
+            >
+              {cat}
+            </button>
+          );
+        })}
       </div>
 
       {/* Course Cards */}
