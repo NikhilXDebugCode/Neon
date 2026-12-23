@@ -3,9 +3,9 @@
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
-      "package_name": "com.neonuniverse.twa",
+      "package_name": "app.vercel.neon_pi_orpin.twa",
       "sha256_cert_fingerprints": [
-        "REPLACE_WITH_YOUR_KEYSTORE_SHA256_FINGERPRINT"
+        "F9:9C:6A:A2:5B:D7:31:F8:DF:3D:2B:D2:2A:19:3F:7D:1C:4D:6B:02:82:97:58:A6:F9:47:AA:11:1B:D2:28:4A"
       ]
     }
   }
