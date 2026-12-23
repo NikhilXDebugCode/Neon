@@ -118,7 +118,7 @@ export default function TestScreen({
           <button
             type="button"
             onClick={() => setGuideOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-surface border border-border-warm text-xs sm:text-sm font-bold text-maroon hover:bg-maroon-soft transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2.5 rounded-full bg-surface border border-border-warm text-xs sm:text-sm font-bold text-maroon hover:bg-maroon-soft transition-colors cursor-pointer"
           >
             <HelpCircle size={16} /> How to take a test
           </button>
@@ -180,7 +180,7 @@ export default function TestScreen({
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id)}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer ${
+              className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-colors cursor-pointer ${
                 filter === f.id
                   ? 'bg-maroon text-white shadow-sm'
                   : 'bg-surface border border-border-warm text-ink-secondary hover:border-maroon/40'

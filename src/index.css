@@ -77,6 +77,16 @@ body {
   overflow-x: clip;
 }
 
+button,
+[role="button"] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
 .font-display {
   font-family: var(--font-display);
 }

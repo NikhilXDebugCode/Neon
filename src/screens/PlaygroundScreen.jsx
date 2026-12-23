@@ -253,32 +253,34 @@ export default function PlaygroundScreen({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
 
-                  {/* Badges */}
-                  <div className="absolute top-3 left-3 flex flex-wrap items-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-black/45 backdrop-blur-xs border border-white/25 text-white text-[11px] font-extrabold">
-                      {game.category}
-                    </span>
-                    <span className="px-2.5 py-1 rounded-full bg-white/90 text-ink text-[11px] font-extrabold">
-                      {game.playersCount}
-                    </span>
-                  </div>
+                  {/* Badges (flex layout prevents overlap on 320px phones) */}
+                  <div className="absolute top-2.5 sm:top-3 inset-x-2.5 sm:inset-x-3 flex flex-wrap items-start justify-between gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="px-2.5 sm:px-3 py-1 rounded-full bg-black/45 backdrop-blur-xs border border-white/25 text-white text-[10px] sm:text-[11px] font-extrabold">
+                        {game.category}
+                      </span>
+                      <span className="px-2 sm:px-2.5 py-1 rounded-full bg-white/90 text-ink text-[10px] sm:text-[11px] font-extrabold">
+                        {game.playersCount}
+                      </span>
+                    </div>
 
-                  {isPlayable ? (
-                    <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-gold-bright text-maroon-deep text-[11px] font-extrabold shadow-sm inline-flex items-center gap-1">
-                      <Zap size={12} fill="currentColor" /> Playable
-                    </span>
-                  ) : (
-                    <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-white text-[11px] font-extrabold inline-flex items-center gap-1 border border-white/25">
-                      <Hourglass size={12} /> Coming Soon
-                    </span>
-                  )}
+                    {isPlayable ? (
+                      <span className="px-2.5 sm:px-3 py-1 rounded-full bg-gold-bright text-maroon-deep text-[10px] sm:text-[11px] font-extrabold shadow-sm inline-flex items-center gap-1 shrink-0">
+                        <Zap size={12} fill="currentColor" /> Playable
+                      </span>
+                    ) : (
+                      <span className="px-2.5 sm:px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-white text-[10px] sm:text-[11px] font-extrabold inline-flex items-center gap-1 border border-white/25 shrink-0">
+                        <Hourglass size={12} /> Coming Soon
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 {/* Card Copy & CTA */}
-                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <h2 className="font-display text-xl sm:text-2xl font-bold leading-tight">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                      <h2 className="font-display text-lg min-[360px]:text-xl sm:text-2xl font-bold leading-tight">
                         {game.title}
                       </h2>
                       <span className="text-[11px] font-bold text-white/80 shrink-0">

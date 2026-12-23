@@ -148,7 +148,7 @@ export default function LoginScreen({ students, onLoginSuccess, onStartFreshProf
                       value={identifier}
                       onChange={(e) => setIdentifier(e.target.value)}
                       placeholder={mode === 'phone' ? '+91 98765 43210' : 'you@example.com'}
-                      className="w-full pl-10 pr-4 py-3 rounded-2xl bg-maroon-soft/35 border border-border-warm focus:border-maroon focus:ring-2 focus:ring-maroon/15 outline-none text-sm font-semibold text-ink transition-all"
+                      className="w-full pl-10 pr-4 py-3 rounded-2xl bg-maroon-soft/35 border border-border-warm focus:border-maroon focus:ring-2 focus:ring-maroon/15 outline-none text-base sm:text-sm font-semibold text-ink transition-all"
                     />
                   </div>
                 </div>
@@ -191,7 +191,7 @@ export default function LoginScreen({ students, onLoginSuccess, onStartFreshProf
                     value={otp}
                     onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
                     placeholder="• • • •"
-                    className="w-full py-3.5 px-4 text-center tracking-[0.6em] font-display text-2xl font-bold rounded-2xl bg-maroon-soft/35 border border-border-warm focus:border-maroon focus:ring-2 focus:ring-maroon/15 outline-none text-maroon"
+                    className="w-full py-3.5 px-3 text-center tracking-[0.35em] sm:tracking-[0.6em] font-display text-xl sm:text-2xl font-bold rounded-2xl bg-maroon-soft/35 border border-border-warm focus:border-maroon focus:ring-2 focus:ring-maroon/15 outline-none text-maroon"
                   />
                 </div>
                 {error && <p className="text-xs font-semibold text-rose-danger">{error}</p>}

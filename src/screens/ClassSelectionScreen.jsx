@@ -118,7 +118,7 @@ export default function ClassSelectionScreen({
         </div>
 
         {/* Classes 1–10 Responsive Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-5">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-4 mb-5">
           {CLASS_META.map((cls) => {
             const Icon = CLASS_ICONS[cls.icon] || BookOpen;
             const isSelected = selectedClass === cls.id;
@@ -131,7 +131,7 @@ export default function ClassSelectionScreen({
                 onClick={() => setSelectedClass(cls.id)}
                 aria-pressed={isSelected}
                 style={!isSelected ? { backgroundColor: cls.tint } : undefined}
-                className={`relative h-full rounded-3xl p-4 sm:p-5 text-left transition-all cursor-pointer flex flex-col justify-between min-h-[156px] ${
+                className={`relative h-full rounded-3xl p-3 sm:p-5 text-left transition-all cursor-pointer flex flex-col justify-between min-h-[144px] sm:min-h-[156px] ${
                   isSelected
                     ? 'bg-maroon text-white ring-3 ring-gold shadow-[0_12px_28px_rgba(122,16,50,0.3)] -translate-y-0.5'
                     : isEnrolled

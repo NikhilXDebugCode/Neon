@@ -92,29 +92,29 @@ export default function MyCourseScreen({
           <button
             type="button"
             onClick={() => setSelectedPlan('super')}
-            className={`relative w-full text-left rounded-3xl p-5 transition-colors duration-150 cursor-pointer ${
+            className={`relative w-full text-left rounded-3xl p-4 sm:p-5 transition-colors duration-150 cursor-pointer ${
               selectedPlan === 'super'
                 ? 'bg-gradient-to-br from-maroon to-[#580822] text-white ring-3 ring-gold shadow-[0_14px_30px_rgba(122,16,50,0.28)]'
                 : 'bg-white border-2 border-border-warm text-ink hover:border-maroon/40 shadow-xs'
             }`}
           >
-            <span className="absolute -top-2.5 right-5 px-3 py-1 rounded-full bg-gold-bright text-maroon-deep text-[11px] font-extrabold shadow-xs">
+            <span className="absolute -top-2.5 right-4 sm:right-5 px-2.5 sm:px-3 py-1 rounded-full bg-gold-bright text-maroon-deep text-[10.5px] sm:text-[11px] font-extrabold shadow-xs">
               Best value
             </span>
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-start gap-3.5">
-                <span className="w-11 h-11 rounded-2xl bg-gold-bright text-maroon-deep flex items-center justify-center shrink-0">
-                  <Sparkles size={22} />
+            <div className="flex items-start justify-between gap-2.5 sm:gap-3">
+              <div className="flex items-start gap-2.5 sm:gap-3.5 min-w-0">
+                <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gold-bright text-maroon-deep flex items-center justify-center shrink-0">
+                  <Sparkles size={20} />
                 </span>
-                <div>
-                  <p className={`font-display text-lg sm:text-xl font-bold ${selectedPlan === 'super' ? 'text-white' : 'text-ink'}`}>
+                <div className="min-w-0">
+                  <p className={`font-display text-base min-[360px]:text-lg sm:text-xl font-bold leading-snug ${selectedPlan === 'super' ? 'text-white' : 'text-ink'}`}>
                     Super Pack · Class {activeCourse.classId}
                   </p>
                   <p className={`text-xs sm:text-sm mt-0.5 ${selectedPlan === 'super' ? 'text-white/85' : 'text-ink-muted'}`}>
                     Maths NCERT + Olympiad + Mental & Vedic + Olympiad tests
                   </p>
-                  <div className="flex flex-wrap items-baseline gap-2.5 mt-3">
-                    <span className={`font-display text-2xl sm:text-3xl font-bold tabular-nums ${selectedPlan === 'super' ? 'text-white' : 'text-maroon'}`}>
+                  <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 mt-3">
+                    <span className={`font-display text-xl min-[360px]:text-2xl sm:text-3xl font-bold tabular-nums ${selectedPlan === 'super' ? 'text-white' : 'text-maroon'}`}>
                       ₹{activeCourse.superPrice.toLocaleString('en-IN')}
                     </span>
                     <span className={`text-xs line-through ${selectedPlan === 'super' ? 'text-white/60' : 'text-ink-muted'}`}>
@@ -141,8 +141,8 @@ export default function MyCourseScreen({
             </div>
           </button>
 
-          {/* Term & Regular Side-by-Side */}
-          <div className="grid grid-cols-2 gap-3">
+          {/* Term & Regular Side-by-Side (stacks cleanly under 360px) */}
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3">
             {[
               { id: 'term', name: 'Term', price: activeCourse.fromPrice, perDay: `₹${(activeCourse.fromPrice / 90).toFixed(1)}/day`, duration: '3 months' },
               { id: 'regular', name: 'Regular', price: activeCourse.regularPrice, perDay: `₹${(activeCourse.regularPrice / 365).toFixed(1)}/day`, duration: '12 months' },

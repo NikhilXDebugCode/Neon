@@ -9,6 +9,7 @@ export default function ClassDropdown({
   compact = false,
   labelPrefix = 'Class',
   showEnrolledPill = true,
+  align = 'right',
   className = '',
 }) {
   const [open, setOpen] = useState(false);
@@ -33,8 +34,8 @@ export default function ClassDropdown({
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className={`inline-flex items-center gap-2 rounded-full border font-semibold transition-all cursor-pointer whitespace-nowrap ${
-          compact ? 'px-3.5 py-2 text-xs sm:text-sm' : 'px-4 py-2.5 text-sm'
+        className={`inline-flex items-center gap-1.5 sm:gap-2 min-h-[44px] rounded-full border font-semibold transition-all cursor-pointer whitespace-nowrap ${
+          compact ? 'px-3 sm:px-3.5 py-2 text-xs sm:text-sm' : 'px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm'
         } ${
           isExploring
             ? 'bg-sky-soft border-sky-border text-sky hover:bg-[#dcebff]'
@@ -63,7 +64,9 @@ export default function ClassDropdown({
       {open && (
         <div
           role="listbox"
-          className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-64 max-h-80 overflow-y-auto warm-scroll bg-white border border-border-warm rounded-2xl shadow-[0_18px_40px_rgba(38,14,22,0.2)] p-2 z-50 animate-pop-in"
+          className={`absolute ${
+            align === 'left' ? 'left-0' : 'right-0'
+          } mt-2 w-64 max-w-[calc(100vw-2rem)] max-h-[min(20rem,60dvh)] overflow-y-auto overscroll-contain touch-pan-y warm-scroll bg-white border border-border-warm rounded-2xl shadow-[0_18px_40px_rgba(38,14,22,0.2)] p-2 z-50 animate-pop-in`}
         >
           <div className="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-ink-muted flex items-center justify-between">
             <span>Select Class (1–10)</span>

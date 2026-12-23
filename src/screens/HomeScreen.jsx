@@ -109,8 +109,8 @@ export default function HomeScreen({
   return (
     <div className="space-y-5 sm:space-y-6">
       {/* Aligned Top Header (Avatar + Class selector LEFT | Actions RIGHT) */}
-      <header className="flex flex-wrap items-center justify-between gap-3 pb-1">
-        <div className="flex items-center gap-3 min-w-0">
+      <header className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 pb-1">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             type="button"
             onClick={() => onNavigate('profile')}
@@ -120,18 +120,20 @@ export default function HomeScreen({
             <AvatarCircle
               avatarId={student.avatarId}
               customPhoto={student.customPhoto}
-              size="lg"
+              size="md"
               ring="soft"
               alt={student.name}
+              className="sm:w-16 sm:h-16"
             />
           </button>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 min-w-0">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2.5 min-w-0">
             <ClassDropdown
               selectedClass={student.exploringClass}
               enrolledClass={student.enrolledClass}
               onChange={onChangeExploringClass}
               compact
+              align="left"
             />
             {isExploring && (
               <button
@@ -145,11 +147,11 @@ export default function HomeScreen({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0 ml-auto">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto">
           <button
             type="button"
             onClick={() => onNavigate('playground')}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gold-soft border border-gold/55 text-gold-ink text-xs font-extrabold hover:brightness-95 transition cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-full bg-gold-soft border border-gold/55 text-gold-ink text-xs font-extrabold hover:brightness-95 transition cursor-pointer"
           >
             <Coins size={15} className="text-[#C88B00]" />
             <span className="tabular-nums">{student.coins}</span>
@@ -159,27 +161,27 @@ export default function HomeScreen({
             type="button"
             onClick={() => setShareOpen(true)}
             aria-label="Share NEON Universe"
-            className="w-10 h-10 rounded-full bg-surface border border-border-warm text-ink-secondary hover:text-maroon hover:border-maroon/35 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+            className="w-10 h-10 min-[360px]:w-11 min-[360px]:h-11 rounded-full bg-surface border border-border-warm text-ink-secondary hover:text-maroon hover:border-maroon/35 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
           >
-            <Share2 size={18} />
+            <Share2 size={17} />
           </button>
 
           <button
             type="button"
             onClick={() => setDownloadsOpen(true)}
             aria-label="Downloads and offline resources"
-            className="w-10 h-10 rounded-full bg-surface border border-border-warm text-ink-secondary hover:text-maroon hover:border-maroon/35 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+            className="w-10 h-10 min-[360px]:w-11 min-[360px]:h-11 rounded-full bg-surface border border-border-warm text-ink-secondary hover:text-maroon hover:border-maroon/35 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
           >
-            <Download size={18} />
+            <Download size={17} />
           </button>
 
           <button
             type="button"
             onClick={() => setNotifOpen(true)}
             aria-label="Notifications"
-            className="relative w-10 h-10 rounded-full bg-surface border border-border-warm text-ink-secondary hover:text-maroon hover:border-maroon/35 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+            className="relative w-10 h-10 min-[360px]:w-11 min-[360px]:h-11 rounded-full bg-surface border border-border-warm text-ink-secondary hover:text-maroon hover:border-maroon/35 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
           >
-            <Bell size={18} />
+            <Bell size={17} />
             {unreadCount > 0 && (
               <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-rose-danger text-white text-[9px] font-bold flex items-center justify-center border-2 border-surface">
                 {unreadCount}
@@ -265,7 +267,7 @@ export default function HomeScreen({
           </button>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
           {[
             {
               label: 'NEON Coins',
@@ -308,17 +310,17 @@ export default function HomeScreen({
               pct: testsPct,
             },
           ].map(({ label, value, sub, Icon, bg, iconBg, barColor, pct }) => (
-            <div key={label} className={`rounded-2xl p-4 border border-black/5 ${bg}`}>
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-xs ${iconBg}`}>
-                  <Icon size={20} />
+            <div key={label} className={`rounded-2xl p-3 sm:p-4 border border-black/5 min-w-0 ${bg}`}>
+              <div className="flex items-center justify-between gap-1.5 sm:gap-2 mb-2.5 sm:mb-3">
+                <span className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shadow-xs shrink-0 ${iconBg}`}>
+                  <Icon size={18} />
                 </span>
-                <span className="font-display text-2xl sm:text-[26px] font-bold text-ink tabular-nums leading-none">
+                <span className="font-display text-lg min-[380px]:text-2xl sm:text-[26px] font-bold text-ink tabular-nums leading-none truncate">
                   {value}
                 </span>
               </div>
-              <p className="text-xs font-extrabold text-ink">{label}</p>
-              <p className="text-[11px] text-ink-secondary mt-0.5">{sub}</p>
+              <p className="text-[11.5px] sm:text-xs font-extrabold text-ink truncate">{label}</p>
+              <p className="text-[10.5px] sm:text-[11px] text-ink-secondary mt-0.5 truncate">{sub}</p>
               <div className="h-1.5 rounded-full bg-white/80 overflow-hidden mt-2.5">
                 <div
                   className={`h-full rounded-full transition-all duration-500 ${barColor}`}
@@ -334,9 +336,9 @@ export default function HomeScreen({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Today's Video Spotlight */}
         <section className="lg:col-span-7 neon-card overflow-hidden bg-surface flex flex-col">
-          <div className="flex items-center justify-between px-5 pt-4 pb-3">
-            <div className="inline-flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-full bg-gold-soft text-gold-ink text-[11px] font-extrabold">
+          <div className="flex items-center justify-between gap-2 px-4 sm:px-5 pt-4 pb-3">
+            <div className="inline-flex items-center gap-2 min-w-0 flex-1">
+              <span className="px-2.5 py-1 rounded-full bg-gold-soft text-gold-ink text-[11px] font-extrabold shrink-0">
                 ● Today’s Video
               </span>
               <span className="text-xs font-bold text-ink-secondary truncate">

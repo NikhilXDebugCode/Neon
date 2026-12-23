@@ -142,8 +142,8 @@ export default function ReportCardScreen({
           </div>
         </div>
 
-        {/* Reporting Period Segmented Control */}
-        <div className="inline-flex p-1.5 rounded-2xl bg-cream border border-border-warm self-start md:self-center no-print">
+        {/* Reporting Period Segmented Control (full-width grid on mobile) */}
+        <div className="grid grid-cols-4 w-full md:w-auto p-1 sm:p-1.5 rounded-2xl bg-cream border border-border-warm no-print gap-0.5">
           {PERIODS.map((p) => {
             const active = period === p.id;
             return (
@@ -151,7 +151,7 @@ export default function ReportCardScreen({
                 key={p.id}
                 type="button"
                 onClick={() => setPeriod(p.id)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                className={`min-h-[44px] px-2 min-[380px]:px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-center transition-colors cursor-pointer ${
                   active
                     ? 'bg-maroon text-white shadow-sm'
                     : 'text-ink-secondary hover:text-maroon'
@@ -197,7 +197,7 @@ export default function ReportCardScreen({
       ) : (
         <>
           {/* 6 KPI Summary Cards */}
-          <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+          <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-4">
             {[
               { label: 'Study Time', value: studyFormatted, sub: stats.trendMinutes, Icon: Clock, tint: 'bg-maroon-soft text-maroon' },
               { label: 'Attempted', value: stats.questions, sub: 'questions', Icon: HelpCircle, tint: 'bg-sky-soft text-sky' },
@@ -206,14 +206,14 @@ export default function ReportCardScreen({
               { label: 'Wrong', value: stats.wrong, sub: 'review topics', Icon: XCircle, tint: 'bg-rose-soft text-rose-danger' },
               { label: 'Skipped', value: stats.skipped, sub: 'try next time', Icon: MinusCircle, tint: 'bg-cream text-ink-secondary' },
             ].map(({ label, value, sub, Icon, tint }) => (
-              <div key={label} className="neon-card p-4 bg-surface flex flex-col justify-between">
+              <div key={label} className="neon-card p-3 sm:p-4 bg-surface flex flex-col justify-between min-w-0">
                 <div className="flex items-center justify-between gap-2 mb-2.5">
                   <span className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${tint}`}>
                     <Icon size={18} />
                   </span>
                 </div>
-                <div>
-                  <p className="font-display text-2xl font-bold text-ink tabular-nums leading-none">
+                <div className="min-w-0">
+                  <p className="font-display text-xl sm:text-2xl font-bold text-ink tabular-nums leading-none truncate">
                     {value}
                   </p>
                   <p className="text-xs font-bold text-ink-secondary mt-1.5">{label}</p>

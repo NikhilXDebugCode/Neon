@@ -171,7 +171,7 @@ export default function AvatarSetupScreen({
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 border-maroon text-maroon text-xs sm:text-sm font-bold hover:bg-maroon-soft transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full border-2 border-maroon text-maroon text-xs sm:text-sm font-bold hover:bg-maroon-soft transition-colors cursor-pointer"
             >
               <Upload size={15} /> Upload Your Photo
             </button>
@@ -186,7 +186,7 @@ export default function AvatarSetupScreen({
                   key={g.id}
                   type="button"
                   onClick={() => setFilter(g.id)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+                  className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
                     active
                       ? 'bg-maroon text-white ring-2 ring-gold ring-offset-1 ring-offset-surface'
                       : 'bg-cream border border-border-warm text-ink-secondary hover:border-maroon/40'
@@ -198,8 +198,8 @@ export default function AvatarSetupScreen({
             })}
           </div>
 
-          {/* 4-column Avatar Grid */}
-          <div className="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4">
+          {/* 3-col mobile / 4-col tablet+ Avatar Grid */}
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5 sm:gap-4">
             {filteredAvatars.map((avatar) => {
               const isSelected = !customPhoto && avatarId === avatar.id;
               return (

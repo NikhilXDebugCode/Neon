@@ -170,9 +170,9 @@ export default function AppShell({
       {/* Mobile & Tablet Bottom Navigation (< lg) */}
       <nav
         aria-label="Mobile navigation"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur-md border-t border-border-warm px-2 pt-1.5 pb-safe shadow-[0_-6px_24px_rgba(88,22,44,0.08)] no-print"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-surface/97 backdrop-blur-md border-t border-border-warm px-1.5 min-[360px]:px-2 pt-1.5 pb-safe shadow-[0_-6px_24px_rgba(88,22,44,0.08)] no-print select-none"
       >
-        <div className="max-w-lg mx-auto grid grid-cols-5 items-end gap-1">
+        <div className="max-w-lg mx-auto grid grid-cols-5 items-end gap-0.5 min-[360px]:gap-1">
           {PRIMARY_NAV.map(({ id, label, Icon, centerHighlight }) => {
             const active = activeScreen === id;
             if (centerHighlight) {
@@ -181,10 +181,10 @@ export default function AppShell({
                   key={id}
                   type="button"
                   onClick={() => onNavigate(id)}
-                  className="flex flex-col items-center justify-end -mt-5 cursor-pointer group"
+                  className="flex flex-col items-center justify-end -mt-5 min-h-[48px] cursor-pointer group focus:outline-none"
                 >
                   <span
-                    className={`w-13 h-13 rounded-2xl flex items-center justify-center border-4 border-surface transition-all shadow-[0_6px_16px_rgba(122,16,50,0.22)] ${
+                    className={`w-13 h-13 rounded-2xl flex items-center justify-center border-4 border-surface transition-transform duration-150 shadow-[0_6px_16px_rgba(122,16,50,0.24)] ${
                       active
                         ? 'bg-gold-bright text-maroon-deep scale-105'
                         : 'bg-maroon text-white group-hover:bg-maroon-hover'
@@ -193,7 +193,7 @@ export default function AppShell({
                     <Icon size={22} strokeWidth={2.3} />
                   </span>
                   <span
-                    className={`text-[10.5px] font-bold mt-1 leading-tight truncate ${
+                    className={`text-[9.5px] min-[360px]:text-[10.5px] font-bold mt-1 leading-tight whitespace-nowrap ${
                       active ? 'text-maroon' : 'text-ink-muted'
                     }`}
                   >
@@ -207,17 +207,17 @@ export default function AppShell({
                 key={id}
                 type="button"
                 onClick={() => onNavigate(id)}
-                className="flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors cursor-pointer"
+                className="flex flex-col items-center justify-center min-h-[48px] py-1 px-0.5 rounded-xl transition-colors cursor-pointer focus:outline-none"
               >
                 <span
-                  className={`p-1 rounded-xl transition-colors ${
+                  className={`p-1.5 rounded-xl transition-colors ${
                     active ? 'bg-maroon-soft text-maroon' : 'text-ink-muted'
                   }`}
                 >
                   <Icon size={20} strokeWidth={active ? 2.5 : 2} />
                 </span>
                 <span
-                  className={`text-[10.5px] font-bold mt-0.5 leading-tight truncate ${
+                  className={`text-[9.5px] min-[360px]:text-[10.5px] font-bold mt-0.5 leading-tight whitespace-nowrap ${
                     active ? 'text-maroon' : 'text-ink-muted'
                   }`}
                 >
