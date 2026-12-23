@@ -171,7 +171,7 @@ export default function PlaygroundScreen({
       )}
 
       {/* Horizontal Class Filter Pills */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar touch-pan-xy pb-1">
         {CLASS_META.map((cls) => {
           const active = cls.id === student.exploringClass;
           const isEnrolled = cls.id === student.enrolledClass;

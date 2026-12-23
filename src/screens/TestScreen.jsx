@@ -174,7 +174,7 @@ export default function TestScreen({
 
       {/* Status Filter Pills (only when tests exist) */}
       {classTests.length > 0 && (
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar touch-pan-xy pb-1">
           {STATUS_FILTERS.map((f) => (
             <button
               key={f.id}

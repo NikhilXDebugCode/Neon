@@ -1,6 +1,10 @@
 import React, { useEffect } from 'react';
 import { X, CheckCircle2, AlertCircle, Info } from 'lucide-react';
 
+// Reference-counted body scroll lock prevents stacked modals from leaving
+// document.body.style.overflow stuck at 'hidden' on Android WebView/TWA.
+let openModalCount = 0;
+
 export default function Modal({
   open,
   onClose,
@@ -17,11 +21,16 @@ export default function Modal({
       if (e.key === 'Escape') onClose?.();
     };
     window.addEventListener('keydown', onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    openModalCount += 1;
+    if (openModalCount === 1) {
+      document.body.style.overflow = 'hidden';
+    }
     return () => {
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prevOverflow;
+      openModalCount = Math.max(0, openModalCount - 1);
+      if (openModalCount === 0) {
+        document.body.style.overflow = '';
+      }
     };
   }, [open, onClose]);
 
@@ -37,10 +46,10 @@ export default function Modal({
       }}
     >
       <div
-        className={`w-full ${maxWidth} max-h-[90vh] bg-surface border border-border-warm rounded-3xl shadow-[0_24px_60px_rgba(38,14,22,0.28)] flex flex-col overflow-hidden`}
+        className={`w-full ${maxWidth} max-h-[85dvh] bg-surface border border-border-warm rounded-3xl shadow-[0_24px_60px_rgba(38,14,22,0.28)] flex flex-col overflow-hidden`}
       >
         {!hideHeader && (
-          <div className="flex items-start justify-between gap-3 px-5 sm:px-6 pt-5 pb-3.5 border-b border-border-warm/80 bg-cream-soft">
+          <div className="flex items-start justify-between gap-3 px-5 sm:px-6 pt-5 pb-3.5 border-b border-border-warm/80 bg-cream-soft shrink-0">
             <div className="min-w-0">
               <h2 className="font-display text-lg sm:text-xl font-bold text-ink leading-snug">
                 {title}
@@ -59,9 +68,14 @@ export default function Modal({
             </button>
           </div>
         )}
-        <div className="flex-1 overflow-y-auto warm-scroll px-5 sm:px-6 py-4">{children}</div>
+        <div
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y warm-scroll px-5 sm:px-6 py-4"
+          style={{ WebkitOverflowScrolling: 'touch' }}
+        >
+          {children}
+        </div>
         {footer && (
-          <div className="px-5 sm:px-6 py-3.5 border-t border-border-warm/80 bg-cream-soft flex flex-wrap items-center justify-end gap-2.5">
+          <div className="px-5 sm:px-6 py-3.5 border-t border-border-warm/80 bg-cream-soft flex flex-wrap items-center justify-end gap-2.5 shrink-0">
             {footer}
           </div>
         )}

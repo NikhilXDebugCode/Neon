@@ -64,7 +64,7 @@ export default function AvatarSetupScreen({
   };
 
   return (
-    <div className="min-h-screen bg-cream flex flex-col items-center py-6 px-4 sm:px-6 relative overflow-x-hidden">
+    <div className="min-h-[100dvh] bg-cream flex flex-col items-center pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))] px-4 sm:px-6 relative overflow-x-clip">
       {/* Subtle decorative cream clouds behind hero avatar */}
       <div className="pointer-events-none fixed top-0 inset-x-0 h-72 bg-gradient-to-b from-cream-dark/55 to-transparent" />
 
@@ -178,7 +178,7 @@ export default function AvatarSetupScreen({
           </div>
 
           {/* Filter Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 pb-3 mb-4 px-1">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar touch-pan-xy pt-1 pb-3 mb-4 px-1">
             {GROUP_FILTERS.map((g) => {
               const active = filter === g.id;
               return (

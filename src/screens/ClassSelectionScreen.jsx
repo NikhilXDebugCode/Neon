@@ -54,7 +54,7 @@ export default function ClassSelectionScreen({
   };
 
   return (
-    <div className="min-h-screen bg-cream py-6 px-4 sm:px-6 flex flex-col items-center">
+    <div className="min-h-[100dvh] bg-cream pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))] px-4 sm:px-6 flex flex-col items-center overflow-x-clip">
       <div className="w-full max-w-4xl">
         {/* Header bar */}
         <div className="flex items-center justify-between mb-5">

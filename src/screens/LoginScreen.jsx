@@ -41,7 +41,7 @@ export default function LoginScreen({ students, onLoginSuccess, onStartFreshProf
   };
 
   return (
-    <div className="min-h-screen bg-cream flex items-center justify-center p-4 sm:p-6 lg:p-10 relative overflow-hidden">
+    <div className="min-h-[100dvh] bg-cream flex items-center justify-center px-4 sm:px-6 lg:px-10 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] relative overflow-x-clip">
       {/* Subtle decorative warm blobs */}
       <div className="pointer-events-none fixed -top-24 -left-24 w-72 h-72 rounded-full bg-gold-soft/80 blur-3xl" />
       <div className="pointer-events-none fixed -bottom-24 -right-24 w-80 h-80 rounded-full bg-maroon-soft/75 blur-3xl" />

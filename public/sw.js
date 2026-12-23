@@ -1,5 +1,5 @@
 /* NEON Universe — Lightweight Service Worker (zero external dependencies) */
-const CACHE_VERSION = 'neon-universe-v1';
+const CACHE_VERSION = 'neon-universe-v2';
 const APP_SHELL = [
   '/',
   '/index.html',

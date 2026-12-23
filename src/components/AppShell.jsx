@@ -30,9 +30,9 @@ export default function AppShell({
   children,
 }) {
   return (
-    <div className="min-h-screen bg-cream flex flex-col lg:flex-row">
+    <div className="min-h-[100dvh] bg-cream flex flex-col lg:flex-row">
       {/* Desktop Sidebar (lg+) */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-[260px] lg:shrink-0 lg:sticky lg:top-0 lg:h-screen bg-surface border-r border-border-warm px-4 py-5 no-print">
+      <aside className="hidden lg:flex lg:flex-col lg:w-[260px] lg:shrink-0 lg:sticky lg:top-0 lg:h-[100dvh] bg-surface border-r border-border-warm px-4 py-5 no-print">
         <div className="flex items-center justify-between px-2 mb-6">
           <button
             type="button"
@@ -162,7 +162,7 @@ export default function AppShell({
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <main className="flex-1 w-full max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-28 lg:pb-10">
+        <main className="flex-1 w-full max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 pt-[max(1rem,env(safe-area-inset-top))] sm:pt-6 pb-[calc(6.5rem+env(safe-area-inset-bottom))] lg:pb-10">
           {children}
         </main>
       </div>

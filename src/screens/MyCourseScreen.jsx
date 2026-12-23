@@ -468,7 +468,7 @@ export default function MyCourseScreen({
       )}
 
       {/* Unclipped Category Tabs (Fixes clipping from original app!) */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar touch-pan-xy pb-1">
         <div className="inline-flex sm:grid sm:grid-cols-3 gap-2 min-w-max sm:min-w-0 sm:w-full sm:max-w-xl p-1.5 rounded-2xl bg-surface border border-border-warm shadow-xs">
           {CATEGORIES.map((cat) => {
             const active = activeCategory === cat;
