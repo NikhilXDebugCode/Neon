@@ -14,10 +14,9 @@ import { AVATAR_CATALOG, AvatarSvg } from '../components/AvatarArt';
 import PhotoCropModal from '../components/PhotoCropModal';
 
 const GROUP_FILTERS = [
-  { id: 'all', label: 'All' },
-  { id: 'kids', label: 'Kids (1–4)' },
-  { id: 'junior', label: 'Junior (5–7)' },
-  { id: 'senior', label: 'Senior (8–10)' },
+  { id: 'all', label: 'All (8)' },
+  { id: 'boys', label: 'Boys (4)' },
+  { id: 'girls', label: 'Girls (4)' },
 ];
 
 export default function AvatarSetupScreen({
@@ -28,7 +27,7 @@ export default function AvatarSetupScreen({
   showToast,
 }) {
   const [name, setName] = useState(student?.name || '');
-  const [avatarId, setAvatarId] = useState(student?.avatarId || 'hero-boy');
+  const [avatarId, setAvatarId] = useState(student?.avatarId || 'boy-aarav');
   const [customPhoto, setCustomPhoto] = useState(student?.customPhoto || null);
   const [filter, setFilter] = useState('all');
   const [cropSrc, setCropSrc] = useState(null);
@@ -198,8 +197,8 @@ export default function AvatarSetupScreen({
             })}
           </div>
 
-          {/* 3-col mobile / 4-col tablet+ Avatar Grid */}
-          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5 sm:gap-4">
+          {/* 2-col narrow phone / 4-col tablet+ Avatar Grid (4 boys + 4 girls) */}
+          <div className="grid grid-cols-2 min-[380px]:grid-cols-4 gap-2.5 sm:gap-4">
             {filteredAvatars.map((avatar) => {
               const isSelected = !customPhoto && avatarId === avatar.id;
               return (

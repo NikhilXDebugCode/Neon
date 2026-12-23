@@ -207,7 +207,7 @@ export default function App() {
   } else if (screen === 'avatar-setup' || screen === 'avatar-edit') {
     view = (
       <AvatarSetupScreen
-        student={isCreatingProfile ? { name: '', avatarId: 'hero-boy', customPhoto: null } : activeStudent}
+        student={isCreatingProfile ? { name: '', avatarId: 'boy-aarav', customPhoto: null } : activeStudent}
         isEditing={!isCreatingProfile}
         onBack={() => navigate(isCreatingProfile ? 'login' : 'profile')}
         onSave={handleAvatarSave}
