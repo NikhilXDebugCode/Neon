@@ -13,13 +13,57 @@ import PlaygroundScreen from './screens/PlaygroundScreen';
 import ReportCardScreen from './screens/ReportCardScreen';
 import { INITIAL_STUDENTS } from './data/mockData';
 
+const STORAGE_KEYS = {
+  students: 'neon_universe_students_v1',
+  activeStudentId: 'neon_universe_active_student_v1',
+  signedIn: 'neon_universe_signed_in_v1',
+};
+
+function readStorage(key, fallback) {
+  try {
+    const raw = window.localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStorage(key, value) {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota / privacy mode errors cleanly
+  }
+}
+
 export default function App() {
-  const [students, setStudents] = useState(INITIAL_STUDENTS);
-  const [activeStudentId, setActiveStudentId] = useState(INITIAL_STUDENTS[0].id);
-  const [screen, setScreen] = useState('login'); // start on Login screen (easy 1-click Demo login!)
+  const [students, setStudents] = useState(() => {
+    const saved = readStorage(STORAGE_KEYS.students, null);
+    return Array.isArray(saved) && saved.length > 0 ? saved : INITIAL_STUDENTS;
+  });
+  const [activeStudentId, setActiveStudentId] = useState(() => {
+    const savedId = readStorage(STORAGE_KEYS.activeStudentId, INITIAL_STUDENTS[0].id);
+    return savedId || INITIAL_STUDENTS[0].id;
+  });
+  const [screen, setScreen] = useState(() =>
+    readStorage(STORAGE_KEYS.signedIn, false) ? 'home' : 'login'
+  );
   const [isCreatingProfile, setIsCreatingProfile] = useState(false);
   const [logoutOpen, setLogoutOpen] = useState(false);
   const [toast, setToast] = useState(null);
+
+  // Persist profiles & active session locally (survives Android app restarts)
+  useEffect(() => {
+    writeStorage(STORAGE_KEYS.students, students);
+  }, [students]);
+
+  useEffect(() => {
+    writeStorage(STORAGE_KEYS.activeStudentId, activeStudentId);
+  }, [activeStudentId]);
+
+  useEffect(() => {
+    writeStorage(STORAGE_KEYS.signedIn, screen !== 'login' && !(screen === 'avatar-setup' && isCreatingProfile));
+  }, [screen, isCreatingProfile]);
 
   const activeStudent = students.find((s) => s.id === activeStudentId) || students[0];
 
@@ -131,12 +175,19 @@ export default function App() {
 
   const handleConfirmLogout = () => {
     setLogoutOpen(false);
+    writeStorage(STORAGE_KEYS.signedIn, false);
     setScreen('login');
     window.scrollTo({ top: 0 });
     showToast('Signed out of demo session.', 'info');
   };
 
   const handleResetDemo = () => {
+    try {
+      window.localStorage.removeItem(STORAGE_KEYS.students);
+      window.localStorage.removeItem(STORAGE_KEYS.activeStudentId);
+    } catch {
+      // ignore
+    }
     setStudents(INITIAL_STUDENTS);
     setActiveStudentId(INITIAL_STUDENTS[0].id);
     showToast('Demo data restored to defaults.', 'success');

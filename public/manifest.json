@@ -1,0 +1,46 @@
+{
+  "id": "/",
+  "name": "NEON Universe",
+  "short_name": "NEON",
+  "description": "NEON Universe — Interactive Maths learning playground, comics, assessments, and parent Report Card dashboard for Classes 1–10.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "theme_color": "#7A1032",
+  "background_color": "#FDF6EC",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["education", "kids"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/game-neon-runner.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "NEON Universe Math Playground"
+    }
+  ]
+}
