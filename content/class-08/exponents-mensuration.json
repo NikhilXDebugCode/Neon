@@ -1,0 +1,16 @@
+{
+  "class": 8,
+  "board": "NCERT",
+  "syllabusYear": 2026,
+  "chapter": {
+    "id": "c8-ch1-exponents-mensuration",
+    "title": "Exponents, Mensuration & Pythagoras",
+    "keywords": ["exponent", "power", "base", "pythagoras", "hypotenuse", "trapezium", "area", "mensuration", "quadrilateral", "linear", "rational"],
+    "concepts": [
+      "Product law of exponents: when multiplying powers with the same base, add exponents (a^m × a^n = a^(m+n)).",
+      "Area of a trapezium = ½ × (sum of parallel sides) × height. For a right triangle, a² + b² = c² (Pythagoras theorem)."
+    ]
+  },
+  "status": "verified",
+  "reviewedBy": "NEON Curriculum Team"
+}

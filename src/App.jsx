@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, lazy, Suspense } from 'react';
 import { LogOut } from 'lucide-react';
 import AppShell from './components/AppShell';
 import { ConfirmDialog, Toast } from './components/Modal';
@@ -11,7 +11,12 @@ import MyCourseScreen from './screens/MyCourseScreen';
 import TestScreen from './screens/TestScreen';
 import PlaygroundScreen from './screens/PlaygroundScreen';
 import ReportCardScreen from './screens/ReportCardScreen';
+import RomaButton from './features/roma/RomaButton';
+import { stopSpeaking } from './features/roma/speech';
 import { INITIAL_STUDENTS } from './data/mockData';
+
+// Lazy-load Roma panel so it doesn't bloat the initial app bundle
+const RomaPanel = lazy(() => import('./features/roma/RomaPanel'));
 
 const STORAGE_KEYS = {
   students: 'neon_universe_students_v1',
@@ -50,7 +55,46 @@ export default function App() {
   );
   const [isCreatingProfile, setIsCreatingProfile] = useState(false);
   const [logoutOpen, setLogoutOpen] = useState(false);
+  const [romaOpen, setRomaOpen] = useState(false);
   const [toast, setToast] = useState(null);
+
+  // Android / browser Back button closes the Roma panel cleanly
+  useEffect(() => {
+    const onPopState = () => {
+      setRomaOpen((prev) => {
+        if (prev) {
+          stopSpeaking();
+          return false;
+        }
+        return prev;
+      });
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const openRoma = useCallback(() => {
+    setRomaOpen(true);
+    try {
+      if (!window.history.state?.romaOpen) {
+        window.history.pushState({ romaOpen: true }, '');
+      }
+    } catch {
+      // ignore history API quirks
+    }
+  }, []);
+
+  const closeRoma = useCallback(() => {
+    stopSpeaking();
+    setRomaOpen(false);
+    try {
+      if (window.history.state?.romaOpen) {
+        window.history.back();
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
 
   // Persist profiles & active session locally (survives Android app restarts)
   useEffect(() => {
@@ -175,6 +219,8 @@ export default function App() {
 
   const handleConfirmLogout = () => {
     setLogoutOpen(false);
+    stopSpeaking();
+    setRomaOpen(false);
     writeStorage(STORAGE_KEYS.signedIn, false);
     setScreen('login');
     window.scrollTo({ top: 0 });
@@ -295,6 +341,7 @@ export default function App() {
         onNavigate={navigate}
         student={activeStudent}
         onLogoutClick={() => setLogoutOpen(true)}
+        floatingAction={<RomaButton open={romaOpen} onClick={openRoma} />}
       >
         {screenContent}
       </AppShell>
@@ -304,6 +351,17 @@ export default function App() {
   return (
     <>
       {view}
+
+      {romaOpen && (
+        <Suspense fallback={null}>
+          <RomaPanel
+            open={romaOpen}
+            onClose={closeRoma}
+            studentName={activeStudent.name}
+            defaultClass={activeStudent.exploringClass}
+          />
+        </Suspense>
+      )}
 
       <ConfirmDialog
         open={logoutOpen}

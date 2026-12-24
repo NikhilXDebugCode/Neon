@@ -1,0 +1,16 @@
+{
+  "class": 1,
+  "board": "NCERT",
+  "syllabusYear": 2026,
+  "chapter": {
+    "id": "c1-ch1-shapes-numbers",
+    "title": "Finding the Furry Cat & Numbers",
+    "keywords": ["count", "counting", "skip count", "shape", "ball", "sphere", "cube", "round", "long", "add", "plus", "pattern"],
+    "concepts": [
+      "Skip counting by 2s hops over every alternate number: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20.",
+      "Round objects like balls roll smoothly (sphere shape); flat-sided boxes like dice slide (cube shape, 6 faces and 8 corners)."
+    ]
+  },
+  "status": "verified",
+  "reviewedBy": "NEON Curriculum Team"
+}

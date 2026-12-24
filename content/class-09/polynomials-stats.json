@@ -1,0 +1,16 @@
+{
+  "class": 9,
+  "board": "NCERT",
+  "syllabusYear": 2026,
+  "chapter": {
+    "id": "c9-ch1-polynomials-stats",
+    "title": "Polynomials, Factorisation & Statistics",
+    "keywords": ["polynomial", "factorise", "factorize", "quadratic", "zeroes", "zero", "linear", "mean", "median", "mode", "average", "statistics", "triangle"],
+    "concepts": [
+      "To factorise x² + bx + c, split the middle term using two numbers whose sum is b and product is c (e.g., x² + 5x + 6 = (x + 2)(x + 3)).",
+      "Mean is the sum of observations divided by the count; median is the middle observation once sorted in order."
+    ]
+  },
+  "status": "verified",
+  "reviewedBy": "NEON Curriculum Team"
+}

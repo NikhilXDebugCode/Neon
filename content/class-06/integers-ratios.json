@@ -1,0 +1,16 @@
+{
+  "class": 6,
+  "board": "NCERT",
+  "syllabusYear": 2026,
+  "chapter": {
+    "id": "c6-ch1-integers-ratios",
+    "title": "Integers, Ratios & Simple Algebra",
+    "keywords": ["integer", "negative", "positive", "number line", "ratio", "proportion", "algebra", "variable", "solve", "equation", "fraction"],
+    "concepts": [
+      "On a number line, adding a positive integer moves right and adding a negative integer moves left (e.g., -5 + 8 = 3).",
+      "A ratio compares two quantities of the same unit by division (e.g., 2:3) and simplifies just like a fraction."
+    ]
+  },
+  "status": "verified",
+  "reviewedBy": "NEON Curriculum Team"
+}

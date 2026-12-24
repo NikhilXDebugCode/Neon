@@ -1,0 +1,16 @@
+{
+  "class": 4,
+  "board": "NCERT",
+  "syllabusYear": 2026,
+  "chapter": {
+    "id": "c4-ch1-fractions-area",
+    "title": "Halves, Quarters, Area & Metric Units",
+    "keywords": ["fraction", "fractions", "half", "quarter", "numerator", "denominator", "area", "rectangle", "meter", "metre", "centimeter", "centimetre", "cm", "convert"],
+    "concepts": [
+      "A fraction numerator/denominator represents equal parts of a whole; to add like fractions, add the numerators and keep the denominator the same.",
+      "Area of a rectangle = length × breadth (in square units). For metric length, 1 metre = 100 centimetres."
+    ]
+  },
+  "status": "verified",
+  "reviewedBy": "NEON Curriculum Team"
+}

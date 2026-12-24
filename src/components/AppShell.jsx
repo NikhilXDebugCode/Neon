@@ -27,6 +27,7 @@ export default function AppShell({
   onNavigate,
   student,
   onLogoutClick,
+  floatingAction = null,
   children,
 }) {
   return (
@@ -228,6 +229,8 @@ export default function AppShell({
           })}
         </div>
       </nav>
+
+      {floatingAction}
     </div>
   );
 }

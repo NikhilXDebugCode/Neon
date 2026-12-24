@@ -1,0 +1,100 @@
+/* Roma AI Buddy — Animations (strictly honors prefers-reduced-motion) */
+
+@keyframes romaBreathe {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-3px) scaleY(1.015); }
+}
+
+@keyframes romaTalkBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.015); }
+}
+
+@keyframes romaCelebrateJump {
+  0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+  25% { transform: translateY(-9px) scale(1.04) rotate(-2deg); }
+  55% { transform: translateY(-2px) scale(1.01) rotate(1.5deg); }
+  80% { transform: translateY(-6px) scale(1.03) rotate(-1deg); }
+}
+
+@keyframes romaListenTilt {
+  0%, 100% { transform: rotate(-1.5deg) translateY(0); }
+  50% { transform: rotate(1.5deg) translateY(-2px); }
+}
+
+@keyframes romaThinkSway {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(2px) rotate(1.2deg); }
+}
+
+@keyframes romaEncourageNod {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(3px) scale(1.02); }
+  75% { transform: translateY(-3px) scale(1.01); }
+}
+
+@keyframes romaPulseRing {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  70% { transform: scale(1.18); opacity: 0; }
+  100% { transform: scale(1.18); opacity: 0; }
+}
+
+.roma-anim-idle {
+  animation: romaBreathe 3.8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.roma-anim-listening {
+  animation: romaListenTilt 2.1s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.roma-anim-thinking {
+  animation: romaThinkSway 2.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.roma-anim-talking {
+  animation: romaTalkBounce 0.65s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.roma-anim-celebrating {
+  animation: romaCelebrateJump 0.9s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.roma-anim-encouraging {
+  animation: romaEncourageNod 1.6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.roma-listen-ring {
+  animation: romaPulseRing 1.5s ease-out infinite;
+}
+
+/* Mouth / pose swap fade */
+.roma-pose-img {
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+/* Floating button subtle bob */
+.roma-fab-bob {
+  animation: romaBreathe 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roma-anim-idle,
+  .roma-anim-listening,
+  .roma-anim-thinking,
+  .roma-anim-talking,
+  .roma-anim-celebrating,
+  .roma-anim-encouraging,
+  .roma-listen-ring,
+  .roma-fab-bob {
+    animation: none !important;
+  }
+  .roma-pose-img {
+    transition: none !important;
+  }
+}

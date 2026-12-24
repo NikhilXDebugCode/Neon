@@ -2,6 +2,11 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "functions": {
+    "api/chat.js": {
+      "includeFiles": "content/**"
+    }
+  },
   "headers": [
     {
       "source": "/sw.js",
@@ -28,7 +33,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|icons/|images/|\\.well-known/|manifest\\.json$|sw\\.js$|favicon\\.png$).*)",
+      "source": "/((?!api/|assets/|icons/|images/|avatars/|roma/|\\.well-known/|manifest\\.json$|sw\\.js$|favicon\\.png$).*)",
       "destination": "/index.html"
     }
   ]

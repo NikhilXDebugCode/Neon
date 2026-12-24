@@ -1,0 +1,16 @@
+{
+  "class": 3,
+  "board": "NCERT",
+  "syllabusYear": 2026,
+  "chapter": {
+    "id": "c3-fixture-unicorn",
+    "title": "TEST FIXTURE — Do Not Serve in Production",
+    "keywords": ["unicorn", "fixture", "testonly"],
+    "concepts": [
+      "This clearly labelled test fixture exists only for automated KB loader verification and must never be loaded in production."
+    ]
+  },
+  "status": "draft",
+  "isTestFixture": true,
+  "reviewedBy": "QA Test Suite"
+}

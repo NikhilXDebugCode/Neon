@@ -1,0 +1,16 @@
+{
+  "class": 3,
+  "board": "NCERT",
+  "syllabusYear": 2026,
+  "chapter": {
+    "id": "c3-ch1-multiplication-shapes",
+    "title": "Double Century, Fractions & Shapes",
+    "keywords": ["multiply", "multiplication", "times", "table", "half", "fraction", "square", "perimeter", "rectangle", "side", "corner", "vertex", "place value"],
+    "concepts": [
+      "Multiplication is repeated addition; splitting a 2-digit number into tens and ones makes multiplying simple (e.g., 24 × 3 = 20 × 3 + 4 × 3 = 72).",
+      "Perimeter is the total length around the outside boundary of a closed shape: for a square, Perimeter = 4 × side."
+    ]
+  },
+  "status": "verified",
+  "reviewedBy": "NEON Curriculum Team"
+}

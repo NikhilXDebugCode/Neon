@@ -1,0 +1,16 @@
+{
+  "class": 2,
+  "board": "NCERT",
+  "syllabusYear": 2026,
+  "chapter": {
+    "id": "c2-ch1-time-money-numbers",
+    "title": "Fun with Numbers, Time & Money",
+    "keywords": ["subtract", "minus", "minute", "hour", "clock", "time", "rupee", "money", "coin", "place value", "tens", "ones"],
+    "concepts": [
+      "1 hour equals 60 minutes; half an hour is 30 minutes and a quarter hour is 15 minutes.",
+      "To count rupees easily, add bigger notes first (₹10, ₹5) and then smaller coins (₹2, ₹1)."
+    ]
+  },
+  "status": "verified",
+  "reviewedBy": "NEON Curriculum Team"
+}

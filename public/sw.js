@@ -1,5 +1,5 @@
 /* NEON Universe — Lightweight Service Worker (zero external dependencies) */
-const CACHE_VERSION = 'neon-universe-v6';
+const CACHE_VERSION = 'neon-universe-v7';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -43,8 +43,9 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Never intercept Digital Asset Links or SW itself
+  // Never intercept API calls, Digital Asset Links, or SW itself
   if (
+    url.pathname.startsWith('/api/') ||
     url.pathname.startsWith('/.well-known/') ||
     url.pathname === '/sw.js'
   ) {

@@ -1,0 +1,16 @@
+{
+  "class": 7,
+  "board": "NCERT",
+  "syllabusYear": 2026,
+  "chapter": {
+    "id": "c7-ch1-equations-triangles",
+    "title": "Simple Equations, Triangles & Percentages",
+    "keywords": ["equation", "solve", "linear", "variable", "triangle", "angle", "sum", "percent", "percentage", "%", "fraction", "decimal", "integer"],
+    "concepts": [
+      "Solve linear equations by keeping both sides balanced: undo addition/subtraction first, then undo multiplication/division (e.g., 3x - 5 = 16 → 3x = 21 → x = 7).",
+      "Angle Sum Property: the three interior angles of any triangle add up to 180°. Percent means out of 100 (25% = 1/4)."
+    ]
+  },
+  "status": "verified",
+  "reviewedBy": "NEON Curriculum Team"
+}
